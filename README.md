@@ -6,6 +6,7 @@ A responsive personal portfolio built with React and Vite. It presents software 
 - React 18 + Vite 6
 - Lucide React icons
 - Custom responsive CSS (no Bootstrap dependency)
+- Cinematic first-visit intro with skip control and reduced-motion support
 - Dark / light theme toggle
 - Mobile navigation and project filters
 - Vercel-ready static build
