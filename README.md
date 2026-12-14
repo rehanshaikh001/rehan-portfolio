@@ -9,6 +9,8 @@ A responsive personal portfolio built with React and Vite. It presents software 
 - Cinematic first-visit intro with skip control and reduced-motion support
 - Dark / light theme toggle
 - Mobile navigation and project filters
+- Expandable professional and independent project case studies
+- Dedicated About portrait asset in `public/images/rehan-portrait.jpg`
 - Vercel-ready static build
 
 ## Run locally
