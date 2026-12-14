@@ -10,7 +10,7 @@ A responsive personal portfolio built with React and Vite. It presents software 
 - Dark / light theme toggle
 - Mobile navigation and project filters
 - Expandable professional and independent project case studies
-- About portrait slot with a graceful monogram fallback; add the final portrait at `public/images/rehan-portrait.jpg`
+- Dedicated About portrait asset in `public/images/rehan-portrait.jpg`
 - Vercel-ready static build
 
 ## Run locally
@@ -35,6 +35,6 @@ The production output is generated in `dist/`.
 5. Deploy.
 
 ## Personal details to complete
-Before publishing, add your confirmed email and LinkedIn profile URL in `src/App.jsx`. The GitHub profile link is already set. Add the final optimized portrait at `public/images/rehan-portrait.jpg` to replace the monogram fallback.
+Before publishing, add your confirmed email and LinkedIn profile URL in `src/App.jsx`. The GitHub profile link is already set.
 
 Professional project descriptions are intentionally high-level and omit confidential company and client information. No personal portrait is repeated throughout the site; the hero illustration is built with CSS and code-themed UI elements.
