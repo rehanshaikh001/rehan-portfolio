@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Sun, Moon, Code2, Database, Boxes, Workflow, BriefcaseBusiness, GraduationCap, MapPin, ExternalLink, Sparkles, Layers3 } from "lucide-react";
 
 const profile = {
@@ -38,13 +38,56 @@ function SectionTitle({ eyebrow, title, detail }) {
   return <div className="section-title"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{detail && <p>{detail}</p>}</div>;
 }
 
+
+function IntroScreen({ onComplete }) {
+  return <div className="intro-screen" role="dialog" aria-label="Portfolio introduction">
+    <div className="intro-grid" />
+    <div className="intro-glow intro-glow-one" />
+    <div className="intro-glow intro-glow-two" />
+    <div className="intro-orbit orbit-one" />
+    <div className="intro-orbit orbit-two" />
+    <div className="intro-content">
+      <div className="intro-topline"><span>RS <b> / </b> DIGITAL PORTFOLIO</span><span>INDEPENDENT DEVELOPER · 2026</span></div>
+      <div className="intro-symbol"><Code2 size={29}/><span /></div>
+      <p className="intro-kicker">A DIGITAL SPACE BY</p>
+      <h1>REHAN <span>SHAIKH</span><i>.</i></h1>
+      <p className="intro-subtitle">SOFTWARE DEVELOPER <b>·</b> LOGISTICS TECHNOLOGY <b>·</b> AI</p>
+      <div className="intro-console">
+        <p><i/> <span>initializing portfolio environment</span><em>OK</em></p>
+        <p><i/> <span>loading engineering experience</span><em>OK</em></p>
+        <p><i/> <span>preparing selected work</span><em>OK</em></p>
+      </div>
+      <div className="intro-progress"><span /></div>
+      <div className="intro-footer"><span>BUILD <b>·</b> LEARN <b>·</b> IMPROVE</span><button onClick={onComplete}>SKIP INTRO <ArrowUpRight size={13}/></button></div>
+    </div>
+    <div className="intro-corner intro-corner-left">MUMBAI, INDIA<br/>19°04' N / 72°52' E</div>
+    <div className="intro-corner intro-corner-right">PERSONAL PORTFOLIO<br/>VERSION 01.0</div>
+  </div>;
+}
+
 export default function App() {
   const [theme, setTheme] = useState("dark");
+  const [introVisible, setIntroVisible] = useState(() => {
+    try { return sessionStorage.getItem("rehan-portfolio-intro-seen") !== "1"; }
+    catch { return true; }
+  });
+  useEffect(() => {
+    if (!introVisible) return undefined;
+    const timer = window.setTimeout(() => {
+      try { sessionStorage.setItem("rehan-portfolio-intro-seen", "1"); } catch {}
+      setIntroVisible(false);
+    }, 4300);
+    return () => window.clearTimeout(timer);
+  }, [introVisible]);
+  const finishIntro = () => {
+    try { sessionStorage.setItem("rehan-portfolio-intro-seen", "1"); } catch {}
+    setIntroVisible(false);
+  };
   const [filter, setFilter] = useState("All");
   const [menuOpen, setMenuOpen] = useState(false);
   const shownProjects = useMemo(() => filter === "All" ? projects : projects.filter(p => p.type === filter), [filter]);
   const nav = [["About", "#about"], ["Skills", "#skills"], ["Projects", "#projects"], ["Experience", "#experience"], ["Contact", "#contact"]];
-  return <div className="app" data-theme={theme}>
+  return <div className="app" data-theme={theme}>{introVisible && <IntroScreen onComplete={finishIntro} />}
     <header className="header"><div className="nav-wrap">
       <a className="brand" href="#home"><span className="brand-icon"><Code2 size={19}/></span>rehan<span className="brand-dot">.dev</span></a>
       <nav className={menuOpen ? "nav-links open" : "nav-links"}>{nav.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}</nav>
