@@ -84,3 +84,31 @@
 @keyframes case-rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:650px){.about-profile{align-items:flex-start}.about-profile img{width:82px;height:82px}.case-modal-backdrop{padding:10px}.case-detail-grid{grid-template-columns:1fr}.case-modal{max-height:92vh}.case-modal-head h2{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.case-modal-backdrop,.case-modal{animation:none}}
+
+/* Live AI code editor: lightweight CSS motion, no GIF or external media */
+.live-terminal{transform:rotate(-2deg);animation:terminal-hover 7s ease-in-out infinite}
+.live-terminal .terminal-top small{display:flex;align-items:center;gap:7px;color:#7bded4;letter-spacing:.08em}
+.live-terminal .terminal-top small i{width:6px;height:6px;border-radius:50%;background:#55e6a5;box-shadow:0 0 12px #55e6a5;animation:live-pulse 1.6s ease-in-out infinite}
+.editor-toolbar{display:flex;justify-content:space-between;padding:10px 19px;border-bottom:1px solid var(--line);background:#07101d;color:#7f94ad;font:9px ui-monospace,monospace}
+.editor-toolbar span:last-child{color:#5bdba7}
+.code-window{padding:20px 15px 16px;background:linear-gradient(110deg,#07101deF,#0a1422f5);font:clamp(9px,1.05vw,11px)/2.2 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:hidden}
+.code-line{display:flex;gap:15px;white-space:nowrap;opacity:.25;transform:translateX(-5px);animation:code-line-appear 8s ease-in-out infinite}
+.code-line:nth-child(1){animation-delay:0s}.code-line:nth-child(2){animation-delay:.35s}.code-line:nth-child(3){animation-delay:.7s}.code-line:nth-child(4){animation-delay:1.05s}.code-line:nth-child(5){animation-delay:1.4s}.code-line:nth-child(6){animation-delay:1.75s}.code-line:nth-child(7){animation-delay:2.1s}.code-line:nth-child(8){animation-delay:2.45s}
+.code-line small{width:17px;flex:none;text-align:right;color:#40566e;font-size:9px}
+.code-line code{color:#c1d2e5}.code-line b{color:#c792ea;font-weight:600}.code-line em{color:#65d9d1;font-style:normal}.code-line strong{color:#f5c875;font-weight:600}
+.typing-caret{display:inline-block;width:6px;height:13px;margin-left:4px;vertical-align:-2px;background:#58e0d5;animation:caret-blink .8s steps(2,start) infinite}
+.ai-activity{display:flex;align-items:center;gap:10px;padding:12px 17px;border-top:1px solid #20354d;background:#0b1726}
+.ai-orb{width:28px;height:28px;display:grid;place-items:center;color:#71e5db;border:1px solid #3b9f9a66;border-radius:9px;background:#3ad7c414;box-shadow:0 0 18px #38d7c41b}
+.ai-activity>div{display:grid;gap:3px}.ai-activity b{font:600 10px ui-monospace,monospace;color:#dce9f8}.ai-activity small{font:9px ui-monospace,monospace;color:#7f94ad}
+.activity-dots{display:inline-block;width:14px;overflow:hidden;vertical-align:bottom;animation:dots-step 1.2s steps(4,end) infinite}
+.activity-live{margin-left:auto;color:#5ce2a8;font:9px ui-monospace,monospace;letter-spacing:.12em}
+.terminal-status{display:flex;align-items:center;gap:8px}
+.about-monogram{width:104px;height:104px;flex:none;position:relative;display:grid;place-items:center;color:var(--accent);border:1px solid #48d8d066;border-radius:16px;background:radial-gradient(circle at 50% 40%,#48d8d426,transparent 70%),var(--panel2);box-shadow:0 10px 35px #0003}
+.about-monogram span{position:absolute;right:8px;bottom:7px;font:9px ui-monospace,monospace;color:var(--muted);letter-spacing:.1em}
+@keyframes code-line-appear{0%,8%{opacity:.2;transform:translateX(-5px);text-shadow:none}18%,68%{opacity:1;transform:translateX(0);text-shadow:0 0 14px #56d8d322}82%,100%{opacity:.3;transform:translateX(0);text-shadow:none}}
+@keyframes caret-blink{to{visibility:hidden}}
+@keyframes live-pulse{50%{opacity:.4;box-shadow:0 0 3px #55e6a5}}
+@keyframes dots-step{0%{width:0}100%{width:14px}}
+@keyframes terminal-hover{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-7px)}}
+@media(max-width:650px){.about-monogram{width:82px;height:82px}.live-terminal{transform:none;animation:none}.code-window{padding:15px 10px;font-size:9px}.ai-activity{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){.live-terminal,.live-terminal *{animation:none!important}.code-line{opacity:1;transform:none}.typing-caret{visibility:visible}}
