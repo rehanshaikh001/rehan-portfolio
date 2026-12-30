@@ -22,12 +22,306 @@ const skills = [
 ];
 
 const projects = [
-  { title: "Logistics ERP & Operations Platform", type: "Professional", tag: "Enterprise", description: "Contributed to enterprise logistics software supporting CRM, warehouse, transport and freight-forwarding workflows, alongside billing, operational reports and multi-company requirements.", stack: [".NET 8 MVC", "Dapper", "SQL Server"], points: ["Business workflow implementation", "Billing and reporting", "Multi-company operations"], overview: "A logistics-focused business platform brings operational work together across customer management, warehouse activity, transport workflows and freight forwarding. My contribution has been within an existing production application, implementing and improving modules based on real operational requirements.", challenge: "Logistics workflows connect many entities, branches, jobs, documents and financial events. A change in one part of the process can affect reporting and downstream operations, so implementation needs to respect existing business rules and data relationships.", contribution: ["Implemented and maintained application features within an established .NET MVC codebase.", "Worked with service and repository layers, Dapper queries and SQL Server stored procedures.", "Contributed to operational screens, dashboards, reports and business validations.", "Worked with multi-company and branch-aware workflows while considering auditability and data correctness."], architecture: ["ASP.NET Core MVC presentation", "Application/service layer", "Repository layer with Dapper", "SQL Server and stored procedures"], learning: "Production logistics software taught me to understand the operational process before changing the screen or query, and to consider reporting, access scope and existing data behaviour." },
-  { title: "Account Packages — Billing", type: "Professional", tag: "Finance workflows", description: "A billing and accounts workflow for logistics customers, covering sales and purchase bills, GST/TDS-related reporting, receipts, payments and outstanding views.", stack: [".NET", "SQL Server", "Stored Procedures"], points: ["Sales and purchase billing", "Receivable / payable tracking", "Financial reports"], overview: "An accounting and billing application tailored to logistics operations. It supports sales and purchase billing and the related financial follow-through, including receipts, payments, tax-related reports and outstanding tracking.", challenge: "Freight and forwarding businesses need billing records to remain connected to jobs, customers, vendors and payment activity. The application must present financial information consistently across transaction screens and reports.", contribution: ["Worked on billing functionality and related CRUD workflows.", "Contributed to sales bill and purchase bill flows.", "Worked with reports covering GST, TDS, receipts, payments and outstanding balances.", "Handled UI and data-layer changes within the existing application structure."], architecture: ["ASP.NET / MVC application", "Dapper and SQL Server", "Stored procedures for data operations", "Report-oriented query workflows"], learning: "Billing work strengthened my understanding of how operational transactions connect to receivables, payables and financial reporting." },
-  { title: "CRM & Container / Warehouse Workflows", type: "Professional", tag: "Operations", description: "Customer and operational workflows involving leased containers, inventory, and inward/outward movement visibility.", stack: [".NET MVC", "SQL Server", "JavaScript"], points: ["Customer workflows", "Inventory visibility", "Container movement"], overview: "A set of customer and warehouse-facing workflows for businesses that manage containers on lease and track stock movement. The software supports visibility into inventory and movement activity.", challenge: "Warehouse and container operations require clear records of what is held, what moves in or out, and which customer or lease context the activity belongs to.", contribution: ["Contributed to CRM screens and customer-related workflows.", "Worked on container-on-lease and inventory-related screens.", "Supported inward and outward movement workflows and related visibility.", "Improved legacy UI presentation and client-specific dashboard/report experiences."], architecture: ["ASP.NET MVC", "SQL Server", "JavaScript and jQuery", "Stored-procedure-backed data access"], learning: "This work built practical domain understanding around inventory movement, customer context and the importance of traceable operational records." },
-  { title: "EDI Learning Suite", type: "Independent", tag: "Learning", description: "A learning-focused export/import EDI application concept exploring structured shipment data, master data, document-driven workflows and form validation.", stack: [".NET 8", "Dapper", "SQL Server"], points: ["Export workflow exploration", "Master-data design", "Document processing concepts"], overview: "An independent learning project to understand export documentation workflows and how an EDI application can model structured shipment and declaration data.", challenge: "The domain includes master data, linked documents, conditional fields and validations. The first challenge is understanding the business form and its data dependencies before implementing persistence and processing.", contribution: ["Studying export-oriented forms and their field relationships.", "Designing master data such as ports, country, currency, licence and related references.", "Exploring a staged implementation beginning with the shipping bill main form.", "Separating UI exploration from later database and backend implementation."], architecture: ["React/static UI exploration where useful", ".NET 8 MVC target", "Dapper and SQL Server target", "Document-processing integration concepts"], learning: "The project is helping me learn EDI terminology and export workflow structure by modelling the domain step by step. It is a learning prototype, not a production customs filing system." },
-  { title: "Playwright ERP Automation", type: "Independent", tag: "Automation", description: "A modular UI automation concept for repetitive logistics ERP workflows, with a separate automation worker and a dashboard for execution visibility.", stack: ["Playwright", ".NET", "Worker Service"], points: ["Module-based automation", "Visible execution steps", "Excel-driven test data"], overview: "A modular automation concept for carrying out repetitive workflows in an existing published logistics ERP through its visible browser interface.", challenge: "The target application is treated as a black box: automation must work through the UI, respect the application's own validation and provide understandable run progress rather than bypassing business rules.", contribution: ["Planned a separate Playwright automation layer and Worker Service.", "Designed module-oriented progression from masters to bookings and billing.", "Explored Excel-driven input and reusable execution steps.", "Planned a dashboard for run history, visible step logs and failure review."], architecture: ["Separate .NET Worker Service", "Playwright browser automation", "MVC dashboard for run control and monitoring", "Excel-based input and execution reporting"], learning: "This project explores maintainable UI automation, reliable selectors, visible execution and how to separate automation concerns from an existing business application." },
-  { title: "Developer Portfolio", type: "Independent", tag: "Frontend", description: "A responsive personal portfolio built with React, Vite and custom CSS, designed to present engineering work clearly without exposing confidential client information.", stack: ["React", "Vite", "CSS"], points: ["Responsive layout", "Theme switcher", "Project storytelling"], overview: "This portfolio is a small product in its own right: a fast, responsive place to explain my engineering background, selected work and current direction.", challenge: "The goal is to make a developer's real work understandable without relying on generic skill bars, inflated claims or confidential screenshots.", contribution: ["Built the site with React and Vite.", "Created a custom responsive design system and cinematic entry sequence.", "Structured professional work separately from independent learning projects.", "Prepared the project for automatic deployment through Vercel and GitHub."], architecture: ["React component-based UI", "Vite build tooling", "Custom CSS design system", "Vercel deployment"], learning: "The portfolio gives me a practical place to improve frontend engineering, accessibility, performance and technical storytelling." }
+  {
+    "title": "Logistics ERP & Operations Platform",
+    "type": "Professional",
+    "tag": "Enterprise .NET",
+    "description": "Developed new modules and maintained existing functionality in a production logistics platform supporting CRM, warehouse, transport and freight-forwarding operations.",
+    "stack": [
+      ".NET 8 MVC",
+      "C#",
+      "Dapper",
+      "SQL Server",
+      "Onion Architecture"
+    ],
+    "points": [
+      "Module development and maintenance",
+      "Multi-company / branch workflows",
+      "Dashboards and operational reports"
+    ],
+    "overview": "A production logistics business application supporting multiple operational areas for Indian logistics clients. My work spans both new module development and ongoing maintenance of established functionality.",
+    "challenge": "The platform contains interconnected workflows and existing business rules. New features and fixes need to fit the established architecture, preserve expected behaviour and respect company and branch context.",
+    "contribution": [
+      "Developed new application modules based on business requirements.",
+      "Maintained and enhanced existing modules as requirements and operational needs evolved.",
+      "Implemented CRUD workflows, validations and data operations.",
+      "Worked across MVC controllers, application services and repository layers within an Onion Architecture.",
+      "Used Dapper and SQL Server stored procedures for data access.",
+      "Contributed to dashboards, reports and multi-company / multi-branch functionality."
+    ],
+    "architecture": [
+      "ASP.NET Core MVC presentation layer",
+      ".NET application and service layer",
+      "Repository abstractions and implementations",
+      "Dapper data access with SQL Server stored procedures",
+      "Dependency registration through the application's service extension"
+    ],
+    "learning": "Working in a live logistics ERP strengthened my ability to understand business processes before changing code, navigate an established architecture and consider the impact of changes on connected modules and reports."
+  },
+  {
+    "title": "Account Packages — Logistics Billing Application",
+    "type": "Professional",
+    "tag": "Individual application development",
+    "description": "Built the billing application substantially independently, covering sales and purchase bills, tax reports, receipts, payments and outstanding balances.",
+    "stack": [
+      ".NET",
+      "C#",
+      "SQL Server",
+      "Billing workflows",
+      "Financial reporting"
+    ],
+    "points": [
+      "Sales and purchase billing",
+      "GST / TDS reporting",
+      "Receivable and payable tracking"
+    ],
+    "overview": "A billing application designed for logistics businesses to manage sales and purchase transactions alongside related financial activities and reporting. This is a substantial individual development contribution.",
+    "challenge": "Billing workflows are connected: invoices, receipts, payments and outstanding balances need to present consistent financial information. Tax and outstanding reports also need to reflect the underlying transaction records.",
+    "contribution": [
+      "Built the billing application substantially myself.",
+      "Developed sales bill and purchase bill functionality.",
+      "Implemented receipt and payment workflows.",
+      "Worked on GST and TDS reports.",
+      "Implemented receivable outstanding and payable outstanding views.",
+      "Connected transaction workflows with the application's financial reporting requirements."
+    ],
+    "architecture": [
+      "Application workflows for sales and purchase billing",
+      "SQL Server-backed transaction and reporting data",
+      "Business logic connecting bills, receipts, payments and outstanding balances"
+    ],
+    "learning": "This project developed my understanding of financial workflows in logistics businesses and how billing transactions connect to payment activity, receivables, payables and tax reporting."
+  },
+  {
+    "title": "Container & Warehouse CRM",
+    "type": "Professional",
+    "tag": "Logistics CRM",
+    "description": "Developed major CRM functionality for container and warehouse clients, including container leasing, inventory and inward / outward operations.",
+    "stack": [
+      "CRM workflows",
+      ".NET / MVC",
+      "SQL Server",
+      "JavaScript / jQuery"
+    ],
+    "points": [
+      "Container-on-lease workflows",
+      "Inventory tracking",
+      "Container in / out operations"
+    ],
+    "overview": "A CRM and operations solution for logistics businesses that manage containers on lease and need to track inventory and container movement.",
+    "challenge": "Container and warehouse operations require accurate visibility into container availability, customer or lease context, and inward and outward movement. The application needs to reflect these operational relationships clearly.",
+    "contribution": [
+      "Developed major CRM functionality for the application.",
+      "Worked on container-on-lease business workflows.",
+      "Implemented inventory-related functionality.",
+      "Developed container inward and outward operational workflows.",
+      "Translated logistics client requirements into application functionality."
+    ],
+    "architecture": [
+      "CRM and operational application screens",
+      "Business workflows for container and inventory activity",
+      "Database-backed records and movement tracking"
+    ],
+    "learning": "This work strengthened my logistics-domain knowledge, particularly around leased containers, inventory visibility and the operational importance of tracking inward and outward movements."
+  },
+  {
+    "title": "Freight Forwarding & Logistics Operations Platform",
+    "type": "Professional",
+    "tag": "Team collaboration",
+    "description": "Contributed across multiple areas of a team-developed MVC platform covering booking, job management, billing, forwarding and NVOCC workflows.",
+    "stack": [
+      "ASP.NET MVC",
+      "C#",
+      "SQL Server",
+      "JavaScript / jQuery"
+    ],
+    "points": [
+      "Booking and job workflows",
+      "Sales / purchase billing",
+      "KPI dashboards and charts"
+    ],
+    "overview": "A multi-area logistics operations platform developed collaboratively to support freight-forwarding and related business processes. The platform includes booking, job book, billing, e-invoicing, forwarding and NVOCC-related functionality.",
+    "challenge": "A broad logistics platform must connect operational records, job workflows, financial transactions and client-specific requirements. Multiple developers need to coordinate changes across related areas while keeping the user experience consistent.",
+    "contribution": [
+      "Contributed to multiple areas of the MVC application as part of a development team.",
+      "Worked on logistics workflows including booking, job book and billing-related areas.",
+      "Contributed to forwarding and NVOCC-related functionality.",
+      "Worked with role / designation and client-specific requirements.",
+      "Contributed to dashboard interfaces featuring KPI cards, charts and tabs."
+    ],
+    "architecture": [
+      "ASP.NET MVC application",
+      "Modular business functionality across logistics workflows",
+      "SQL Server-backed application data",
+      "Team-based implementation and integration"
+    ],
+    "learning": "This project provided experience collaborating across a wider product surface and understanding how bookings, jobs, billing and forwarding workflows fit together."
+  },
+  {
+    "title": "Centralised Logging & Audit Engineering",
+    "type": "Professional",
+    "tag": "Architecture & reliability",
+    "description": "Designed and implemented a decorator-based logging flow around controller-to-service calls, with Serilog outputs to SQL Server and files.",
+    "stack": [
+      "C#",
+      ".NET",
+      "Serilog",
+      "Decorator Pattern",
+      "Dependency Injection",
+      "SQL Server"
+    ],
+    "points": [
+      "LogAddDecorators implementation",
+      "SQL AppLogs and file logging",
+      "User / company / branch context"
+    ],
+    "overview": "A logging and audit implementation for a .NET logistics application. I designed and implemented a decorator-based flow to centralise logging around service execution instead of repeating try/catch logging code throughout controllers and services.",
+    "challenge": "Scattering exception-handling and logging code across many controllers and services creates duplication and makes consistent logging harder to maintain. The implementation needed to fit the existing dependency-injection and layered application structure.",
+    "contribution": [
+      "Designed and implemented the complete LogAddDecorators flow around controller-to-service calls.",
+      "Used the decorator approach to centralise logging around service execution and reduce repetitive try/catch code.",
+      "Integrated Serilog across the relevant UI, Application and Infrastructure layers.",
+      "Configured SQL Server and file logging sinks.",
+      "Implemented UI audit output to text files and SQL AppLogs.",
+      "Captured contextual fields including user ID, company ID, company name and branch ID.",
+      "Tested an error scenario and verified that the SQL AppLogs record was created."
+    ],
+    "architecture": [
+      "MVC controller invokes the application service",
+      "LogAddDecorators wraps the service call",
+      "Service executes the application operation",
+      "Serilog routes configured events to SQL Server and file sinks",
+      "Audit records retain relevant user, company and branch context"
+    ],
+    "learning": "This work strengthened my understanding of cross-cutting concerns, decorators, dependency injection and how to make application logging reusable without spreading infrastructure concerns throughout business code."
+  },
+  {
+    "title": "Classic ASP Development & Modernization",
+    "type": "Professional",
+    "tag": "Legacy application engineering",
+    "description": "Worked on legacy logistics applications through both feature development and modernization of dashboards, reports and client-specific UI.",
+    "stack": [
+      "Classic ASP",
+      "HTML",
+      "CSS",
+      "JavaScript / jQuery",
+      "SQL Server"
+    ],
+    "points": [
+      "Legacy page development",
+      "Dashboard and report improvements",
+      "Theme and client branding updates"
+    ],
+    "overview": "Worked on logistics business applications built with Classic ASP. My contribution included both developing and modifying application functionality and modernising existing dashboards and reporting interfaces.",
+    "challenge": "Legacy applications often contain established workflows that clients rely on. Improvements need to preserve expected functionality while making screens and reports easier to use and better aligned with client requirements.",
+    "contribution": [
+      "Developed and modified Classic ASP application pages.",
+      "Worked on dashboards and reporting screens.",
+      "Modernised the UI of existing pages and reports.",
+      "Implemented theme-switching functionality.",
+      "Updated client-specific branding, including company logos.",
+      "Delivered functional changes and presentation improvements based on client requirements."
+    ],
+    "architecture": [
+      "Classic ASP application pages",
+      "Existing business workflows and data interactions",
+      "Client-specific UI, theme and branding customisation"
+    ],
+    "learning": "Working with Classic ASP taught me to adapt to an existing codebase, maintain legacy functionality and modernise user experiences without assuming that a full platform rewrite is possible."
+  },
+  {
+    "title": "EDI Learning Suite",
+    "type": "Independent",
+    "tag": "Learning prototype",
+    "description": "A learning-focused export / import EDI application concept exploring structured shipment data, master data, document-driven workflows and form validation.",
+    "stack": [
+      ".NET 8 target",
+      "Dapper target",
+      "SQL Server target"
+    ],
+    "points": [
+      "Export workflow exploration",
+      "Master-data design",
+      "Document processing concepts"
+    ],
+    "overview": "An independent learning project to understand export documentation workflows and how an EDI application can model structured shipment and declaration data.",
+    "challenge": "The domain includes master data, linked documents, conditional fields and validations. The first challenge is understanding the business form and its data dependencies before implementing persistence and processing.",
+    "contribution": [
+      "Studying export-oriented forms and their field relationships.",
+      "Designing master data such as ports, country, currency, licence and related references.",
+      "Exploring a staged implementation beginning with the shipping bill main form.",
+      "Separating UI exploration from later database and backend implementation."
+    ],
+    "architecture": [
+      "UI-first learning prototype",
+      ".NET 8 MVC as the intended backend",
+      "Dapper and SQL Server as planned data technologies",
+      "Document-processing integration concepts"
+    ],
+    "learning": "The project is helping me learn EDI terminology and export workflow structure by modelling the domain step by step. It is a learning prototype, not a production customs filing system."
+  },
+  {
+    "title": "Playwright ERP Automation",
+    "type": "Independent",
+    "tag": "Automation concept",
+    "description": "A modular UI automation concept for repetitive logistics ERP workflows, with a separate automation worker and a dashboard for execution visibility.",
+    "stack": [
+      "Playwright",
+      ".NET Worker Service",
+      "MVC dashboard"
+    ],
+    "points": [
+      "Module-based automation plan",
+      "Visible execution steps",
+      "Excel-driven test data concept"
+    ],
+    "overview": "A modular automation concept for carrying out repetitive workflows in an existing published logistics ERP through its visible browser interface.",
+    "challenge": "The target application is treated as a black box: automation must work through the UI, respect the application's own validation and provide understandable run progress rather than bypassing business rules.",
+    "contribution": [
+      "Planned a separate Playwright automation layer and Worker Service.",
+      "Designed module-oriented progression from masters to bookings and billing.",
+      "Explored Excel-driven input and reusable execution steps.",
+      "Planned a dashboard for run history, visible step logs and failure review."
+    ],
+    "architecture": [
+      "Separate .NET Worker Service",
+      "Playwright browser automation",
+      "MVC dashboard concept for run control and monitoring",
+      "Excel-based input and execution reporting concept"
+    ],
+    "learning": "This project explores maintainable UI automation, reliable selectors, visible execution and how to separate automation concerns from an existing business application."
+  },
+  {
+    "title": "Developer Portfolio",
+    "type": "Independent",
+    "tag": "Frontend",
+    "description": "A responsive personal portfolio built with React, Vite and custom CSS, designed to present engineering work clearly without exposing confidential client information.",
+    "stack": [
+      "React",
+      "Vite",
+      "CSS"
+    ],
+    "points": [
+      "Responsive layout",
+      "Theme switcher",
+      "Project storytelling"
+    ],
+    "overview": "This portfolio is a small product in its own right: a fast, responsive place to explain my engineering background, selected work and current direction.",
+    "challenge": "The goal is to make a developer's real work understandable without relying on generic skill bars, inflated claims or confidential screenshots.",
+    "contribution": [
+      "Built the site with React and Vite.",
+      "Created a custom responsive design system and cinematic entry sequence.",
+      "Structured professional work separately from independent learning projects.",
+      "Prepared the project for automatic deployment through Vercel and GitHub."
+    ],
+    "architecture": [
+      "React component-based UI",
+      "Vite build tooling",
+      "Custom CSS design system",
+      "Vercel deployment"
+    ],
+    "learning": "The portfolio gives me a practical place to improve frontend engineering, accessibility, performance and technical storytelling."
+  }
 ];
 
 const experience = [
