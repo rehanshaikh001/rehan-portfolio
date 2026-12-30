@@ -39,6 +39,48 @@ function SectionTitle({ eyebrow, title, detail }) {
 }
 
 
+const editorSource = [
+  "using System.Threading.Tasks;",
+  "namespace Logistics.Core;",
+  "",
+  "public class WorkflowEngine",
+  "{",
+  "    public async Task Execute()",
+  "    {",
+  "        var shipment = await LoadAsync();",
+  "        var route = Analyze(shipment);",
+  "        await Optimize(route);",
+  "        return Result.Success;",
+  "    }",
+  "}"
+].join("\n");
+
+function LiveCodeEditor() {
+  const [visibleChars, setVisibleChars] = useState(0);
+  useEffect(() => {
+    const typing = window.setInterval(() => {
+      setVisibleChars(current => {
+        if (current >= editorSource.length) return current;
+        return current + 1;
+      });
+    }, 34);
+    return () => window.clearInterval(typing);
+  }, []);
+  useEffect(() => {
+    if (visibleChars < editorSource.length) return undefined;
+    const restart = window.setTimeout(() => setVisibleChars(0), 5200);
+    return () => window.clearTimeout(restart);
+  }, [visibleChars]);
+  const visibleText = editorSource.slice(0, visibleChars);
+  const lines = visibleText.split("\n");
+  return <div className="editor-code live-editor" aria-label="Live typing C sharp code editor" aria-live="off">
+    {lines.map((line, index) => <div className="editor-row typed-row" key={index}>
+      <small>{String(index + 1).padStart(2, "0")}</small>
+      <code className={line.trim().startsWith("public") ? "code-type" : line.trim().startsWith("using") || line.trim().startsWith("namespace") ? "code-keyword" : line.includes("await") || line.includes("var ") ? "code-statement" : ""}>{line || "\u00a0"}{index === lines.length - 1 && <i className="typing-caret live-caret"/>}</code>
+    </div>)}
+  </div>;
+}
+
 function IntroScreen({ onComplete }) {
   return <div className="intro-screen" role="dialog" aria-label="Portfolio introduction">
     <div className="intro-grid" />
@@ -97,7 +139,7 @@ export default function App() {
     <main>
       <section className="hero wrap" id="home">
         <div className="hero-copy"><div className="availability"><i/> AVAILABLE FOR GOOD CONVERSATIONS <span>· {profile.location}</span></div><p className="hero-kicker">HELLO, I'M</p><h1>Rehan <span>Shaikh.</span></h1><h2>Software Developer</h2><p className="hero-lead">{profile.headline}</p><p className="hero-description">I turn real business workflows into useful software — from logistics operations and enterprise applications to automation and modern web experiences.</p><div className="hero-buttons"><a className="btn primary" href="#projects">Explore my work <ArrowUpRight size={17}/></a><a className="btn secondary" href="#contact">Get in touch <ArrowDown size={16}/></a></div><div className="social-row"><a href={profile.github} target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a>{profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a>}</div></div>
-        <div className="hero-visual midnight-visual"><div className="visual-glow"/><div className="visual-grid"/><div className="workspace-screen"><div className="workspace-top"><div className="workspace-brand"><span className="workspace-logo">⌘</span><b>DEV<span>_</span>WORKSPACE</b></div><div className="workspace-tabs"><span className="tab-active">logistics-engine.cs</span><span>terminal</span></div><div className="workspace-live"><i/> SESSION ACTIVE</div></div><div className="workspace-body"><aside className="workspace-sidebar"><small>EXPLORER</small><span className="folder-label">⌄  LOGISTICS-CORE</span><span className="file-active">▣  LogisticsEngine.cs</span><span>▤  ShipmentService.cs</span><span>▤  RateCalculator.cs</span><span>▤  WorkflowAgent.cs</span><span>▸  Infrastructure</span><span>▸  Database</span><div className="sidebar-runtime"><i/> .NET 8<br/><i/> SQL SERVER<br/><i/> AI WORKER</div></aside><main className="workspace-editor"><div className="editor-path">src / application / <b>LogisticsEngine.cs</b></div><div className="editor-code" aria-label="Animated C sharp code editor"><div className="editor-row"><small>01</small><code><b>using</b> System.Threading.Tasks;</code></div><div className="editor-row"><small>02</small><code><b>namespace</b> Logistics.Core;</code></div><div className="editor-row"><small>03</small><code>&nbsp;</code></div><div className="editor-row"><small>04</small><code><b>public class</b> <strong>WorkflowEngine</strong></code></div><div className="editor-row"><small>05</small><code>&#123;</code></div><div className="editor-row"><small>06</small><code>  <b>public async Task</b> <em>Execute</em>()</code></div><div className="editor-row"><small>07</small><code>  &#123;</code></div><div className="editor-row"><small>08</small><code>    <b>var</b> shipment = <em>await</em> LoadAsync();</code></div><div className="editor-row"><small>09</small><code>    <b>var</b> route = Analyze(shipment);</code></div><div className="editor-row"><small>10</small><code>    <b>await</b> Optimize(route);</code></div><div className="editor-row"><small>11</small><code>    <b>return</b> <strong>Result.Success</strong>;</code></div><div className="editor-row"><small>12</small><code>  &#125;<i className="typing-caret"/></code></div><div className="editor-row"><small>13</small><code>&#125;</code></div></div><div className="workspace-terminal"><div className="terminal-label"><span>TERMINAL</span><span>PROBLEMS&nbsp; 0 &nbsp; OUTPUT &nbsp; DEBUG CONSOLE</span></div><div className="terminal-output"><p><b>PS</b> C:\Projects\Logistics.Core&gt; dotnet build</p><p className="log-muted">Restoring packages... done</p><p className="log-success">Build succeeded. 0 Error(s) · 0 Warning(s)</p><p><b>PS</b> C:\Projects\Logistics.Core&gt; <span className="terminal-cursor"/></p></div></div></main></div><div className="workspace-footer"><span><i/> main*</span><span>UTF-8&nbsp; · &nbsp;C#&nbsp; · &nbsp;Ln 12, Col 8</span><span className="footer-ai"><Sparkles size={11}/> AI COPILOT READY</span></div></div><div className="float-chip chip-a"><Database size={15}/> SQL Server · Connected</div><div className="float-chip chip-b"><Workflow size={15}/> Workflow engine · Running</div><div className="visual-caption"><span className="caption-signal"/> REAL WORK. REAL SYSTEMS. REAL CODE.</div></div><div className="hero-stats"><div><strong>2+ years</strong><span>Professional experience</span></div><div><strong>Logistics</strong><span>Domain knowledge</span></div><div><strong>.NET + SQL</strong><span>Core development stack</span></div><div><strong>AI & automation</strong><span>Growing focus</span></div></div>
+        <div className="hero-visual midnight-visual"><div className="visual-glow"/><div className="visual-grid"/><div className="workspace-screen"><div className="workspace-top"><div className="workspace-brand"><span className="workspace-logo">⌘</span><b>DEV<span>_</span>WORKSPACE</b></div><div className="workspace-tabs"><span className="tab-active">logistics-engine.cs</span><span>terminal</span></div><div className="workspace-live"><i/> SESSION ACTIVE</div></div><div className="workspace-body"><aside className="workspace-sidebar"><small>EXPLORER</small><span className="folder-label">⌄  LOGISTICS-CORE</span><span className="file-active">▣  LogisticsEngine.cs</span><span>▤  ShipmentService.cs</span><span>▤  RateCalculator.cs</span><span>▤  WorkflowAgent.cs</span><span>▸  Infrastructure</span><span>▸  Database</span><div className="sidebar-runtime"><i/> .NET 8<br/><i/> SQL SERVER<br/><i/> AI WORKER</div></aside><main className="workspace-editor"><div className="editor-path">src / application / <b>LogisticsEngine.cs</b></div><LiveCodeEditor/><div className="workspace-terminal"><div className="terminal-label"><span>TERMINAL</span><span>PROBLEMS&nbsp; 0 &nbsp; OUTPUT &nbsp; DEBUG CONSOLE</span></div><div className="terminal-output"><p><b>PS</b> C:\Projects\Logistics.Core&gt; dotnet build</p><p className="log-muted">Restoring packages... done</p><p className="log-success">Build succeeded. 0 Error(s) · 0 Warning(s)</p><p><b>PS</b> C:\Projects\Logistics.Core&gt; <span className="terminal-cursor"/></p></div></div></main></div><div className="workspace-footer"><span><i/> main*</span><span>UTF-8&nbsp; · &nbsp;C#&nbsp; · &nbsp;Ln 12, Col 8</span><span className="footer-ai"><Sparkles size={11}/> AI COPILOT READY</span></div></div><div className="float-chip chip-a"><Database size={15}/> SQL Server · Connected</div><div className="float-chip chip-b"><Workflow size={15}/> Workflow engine · Running</div><div className="visual-caption"><span className="caption-signal"/> REAL WORK. REAL SYSTEMS. REAL CODE.</div></div><div className="hero-stats"><div><strong>2+ years</strong><span>Professional experience</span></div><div><strong>Logistics</strong><span>Domain knowledge</span></div><div><strong>.NET + SQL</strong><span>Core development stack</span></div><div><strong>AI & automation</strong><span>Growing focus</span></div></div>
       </section>
       <section className="section wrap" id="about"><SectionTitle eyebrow="A LITTLE ABOUT ME" title="Engineering with business context." detail="I enjoy understanding how a business works, then building software that makes those workflows clearer and more reliable."/><div className="about-grid"><article className="panel about-main"><div className="about-profile"><div className="about-monogram" aria-hidden="true"><Code2 size={30}/><span>RS</span></div><div><span className="eyebrow">THE PERSON BEHIND THE CODE</span><h3>Rehan Shaikh</h3><p>Software Developer · Mumbai, India</p></div></div><h3>Developer by craft. Problem-solver by mindset.</h3><p>{profile.about}</p><p>My day-to-day experience is rooted in the logistics software ecosystem, where operational accuracy, billing rules, reporting and multi-company workflows matter. That domain exposure helps me think beyond screens and CRUD operations.</p><div className="meta-line"><span><MapPin size={15}/> {profile.location}</span><span><BriefcaseBusiness size={15}/> {profile.experience} experience</span></div></article><article className="panel focus-card"><span className="eyebrow">CURRENT DIRECTION</span><div className="focus-orb"><Sparkles size={29}/></div><h3>Where I'm heading</h3><p>{profile.focus}</p><div className="focus-tags"><span>AI applications</span><span>Automation</span><span>Modern frontend</span></div></article></div></section>
       <section className="section wrap" id="skills"><SectionTitle eyebrow="TOOLS OF THE TRADE" title="My technical toolkit." detail="Technologies I've worked with or am actively developing through practical projects."/><div className="skill-grid">{skills.map(group => <article className="panel skill-card" key={group.group}><div className="skill-icon"><group.icon size={20}/></div><h3>{group.group}</h3><div className="tag-list">{group.items.map(item => <span key={item}>{item}</span>)}</div></article>)}</div></section>
