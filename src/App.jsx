@@ -371,13 +371,45 @@ const caseDiagrams = {
 function CaseDiagram({ project }) {
   const diagram = caseDiagrams[project.title];
   if (!diagram) return null;
+  const count = diagram.flow.length;
+  const nodeWidth = count > 3 ? 146 : 205;
+  const gap = count > 3 ? 22 : 70;
+  const totalWidth = count * nodeWidth + (count - 1) * gap;
+  const startX = (900 - totalWidth) / 2;
+  const arrowId = "case-arrow-" + project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const mobileHeight = 30 + count * 104;
   return <section className="case-diagram" aria-label={diagram.label}>
     <div className="case-diagram-head"><span>VISUAL BREAKDOWN</span><b>{diagram.label}</b></div>
-    <div className="diagram-flow">
-      {diagram.flow.map((step, index) => <div className="diagram-step-wrap" key={step}>
-        <div className={`diagram-step ${index === 1 ? "diagram-step-active" : ""}`}><small>0{index + 1}</small><strong>{step}</strong></div>
-        {index < diagram.flow.length - 1 && <span className="diagram-arrow" aria-hidden="true">→</span>}
-      </div>)}
+    <div className="diagram-canvas">
+      <svg className="diagram-svg diagram-svg-desktop" viewBox="0 0 900 190" role="img" aria-label={diagram.flow.join(" then ")}>
+        <defs><linearGradient id={arrowId} x1="0" x2="1"><stop offset="0%" stopColor="#397e8d"/><stop offset="100%" stopColor="#5ce4d3"/></linearGradient></defs>
+        {diagram.flow.map((step, index) => {
+          const x = startX + index * (nodeWidth + gap);
+          const y = 51;
+          const nextX = x + nodeWidth + gap;
+          const midY = y + 43;
+          return <g className="svg-node-group" key={step} style={{"--node-delay": index * 110 + "ms"}}>
+            {index < count - 1 && <g className="svg-connector"><path d={`M ${x + nodeWidth} ${midY} H ${nextX - 10}`} stroke={`url(#${arrowId})`} strokeWidth="2" fill="none" strokeLinecap="round"/><path d={`M ${nextX - 17} ${midY - 6} L ${nextX - 8} ${midY} L ${nextX - 17} ${midY + 6}`} stroke="#5ce4d3" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/><circle className="svg-flow-dot" r="3.5" fill="#7bf2df"><animateMotion dur="2.2s" repeatCount="indefinite" begin={index * .25 + "s"} path={`M ${x + nodeWidth + 2} ${midY} H ${nextX - 13}`}/></circle></g>}
+            <rect className={index === 1 ? "svg-node svg-node-focus" : "svg-node"} x={x} y={y} width={nodeWidth} height="86" rx="11"/>
+            <circle className="svg-node-halo" cx={x + 19} cy={y + 19} r="5"/>
+            <text className="svg-node-index" x={x + 15} y={y + 43}>0{index + 1}</text>
+            <text className="svg-node-label" x={x + nodeWidth / 2} y={y + 63} textAnchor="middle">{step}</text>
+          </g>;
+        })}
+        <text className="svg-baseline" x="450" y="171" textAnchor="middle">REQUEST / WORKFLOW DIRECTION</text>
+      </svg>
+      <svg className="diagram-svg diagram-svg-mobile" viewBox={`0 0 360 ${mobileHeight}`} role="img" aria-label={diagram.flow.join(" then ")}>
+        {diagram.flow.map((step, index) => {
+          const y = 12 + index * 104;
+          return <g className="svg-node-group" key={step} style={{"--node-delay": index * 110 + "ms"}}>
+            {index < count - 1 && <g className="svg-connector"><path d={`M 180 ${y + 70} V ${y + 98}`} stroke="#4bcfc4" strokeWidth="2" strokeLinecap="round"/><path d={`M 174 ${y + 91} L 180 ${y + 99} L 186 ${y + 91}`} stroke="#5ce4d3" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/><circle className="svg-flow-dot" r="3.5" fill="#7bf2df"><animateMotion dur="1.8s" repeatCount="indefinite" begin={index * .2 + "s"} path={`M 180 ${y + 72} V ${y + 96}`}/></circle></g>}
+            <rect className={index === 1 ? "svg-node svg-node-focus" : "svg-node"} x="25" y={y} width="310" height="70" rx="11"/>
+            <circle className="svg-node-halo" cx="47" cy={y + 21} r="5"/>
+            <text className="svg-node-index" x="43" y={y + 49}>0{index + 1}</text>
+            <text className="svg-node-label" x="180" y={y + 43} textAnchor="middle">{step}</text>
+          </g>;
+        })}
+      </svg>
     </div>
     <p className="diagram-note">{diagram.note}</p>
     <div className="diagram-output-label">RELATED AREAS / OUTPUTS</div>
