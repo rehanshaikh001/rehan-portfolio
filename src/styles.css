@@ -156,3 +156,22 @@
 .live-editor .editor-row .live-caret{display:inline-block;width:6px;height:1.05em;margin-left:1px;vertical-align:-2px;background:#59e3d2;box-shadow:0 0 9px #59e3d2;animation:live-type-caret .95s steps(2,start) infinite}
 @keyframes live-type-caret{to{visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.live-editor .live-caret{animation:none;opacity:1}}
+
+
+/* Responsive case-study diagrams */
+.case-diagram{margin-top:15px;padding:19px;border:1px solid #2b455c;border-radius:13px;background:linear-gradient(145deg,#0b1725,#0a111d);overflow:hidden}
+.case-diagram-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.case-diagram-head span,.diagram-output-label{font:9px ui-monospace,monospace;letter-spacing:.14em;color:#6f879f}
+.case-diagram-head b{font:9px ui-monospace,monospace;letter-spacing:.1em;color:#58dcd0;text-align:right}
+.diagram-flow{display:flex;align-items:center;justify-content:center;gap:8px}
+.diagram-step-wrap{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.diagram-step{position:relative;display:flex;flex-direction:column;justify-content:center;gap:9px;min-height:82px;width:100%;padding:13px;border:1px solid #263e54;border-radius:9px;background:#101e2d;box-shadow:inset 0 1px #ffffff08}
+.diagram-step-active{border-color:#3b9d9b;background:linear-gradient(145deg,#103039,#101e2d);box-shadow:0 0 22px #35d4c310,inset 0 1px #ffffff0a}
+.diagram-step small{font:8px ui-monospace,monospace;color:#5c7d94}
+.diagram-step strong{font-size:11px;line-height:1.45;color:#d5e4f1;font-weight:600}
+.diagram-arrow{flex:none;color:#55dcd0;font-size:17px}
+.diagram-note{margin:14px 0 17px;color:#8fa5ba;font-size:11px;line-height:1.7}
+.diagram-output-label{padding-top:14px;border-top:1px solid #1d3042}
+.diagram-outputs{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.diagram-outputs span{padding:7px 9px;border:1px solid #2a455a;border-radius:6px;background:#0c1a29;color:#9db4c8;font:9px ui-monospace,monospace}
+@media(max-width:650px){.case-diagram{padding:14px}.case-diagram-head{align-items:flex-start;flex-direction:column;gap:7px}.case-diagram-head b{text-align:left}.diagram-flow{align-items:stretch;flex-direction:column;gap:5px}.diagram-step-wrap{flex-direction:column;gap:4px}.diagram-step{min-height:58px;padding:10px 12px;gap:5px}.diagram-step strong{font-size:10px}.diagram-arrow{transform:rotate(90deg);font-size:14px;line-height:1}.diagram-note{font-size:10px}}
