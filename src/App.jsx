@@ -368,9 +368,31 @@ const caseDiagrams = {
   }
 };
 
+function LoggingArchitectureDiagram() {
+  return <div className="logging-architecture" role="img" aria-label="Logging architecture: MVC controller calls LogAddDecorators, which wraps application service execution. Serilog sends configured log events to SQL Server AppLogs and a file sink with user, company and branch context.">
+    <div className="logging-lane-label"><span>01 / EXECUTION PATH</span><small>CONTROLLER → DECORATOR → SERVICE</small></div>
+    <div className="logging-execution">
+      <div className="logging-node"><i>01</i><b>MVC Controller</b><small>Incoming application call</small></div>
+      <div className="logging-link"><span>service call</span><i/></div>
+      <div className="logging-node logging-node-accent"><i>02</i><b>LogAddDecorators</b><small>Wraps service execution</small><em>DECORATOR</em></div>
+      <div className="logging-link"><span>invokes</span><i/></div>
+      <div className="logging-node"><i>03</i><b>Application Service</b><small>Business operation</small></div>
+    </div>
+    <div className="logging-observe"><span className="logging-branch-line"/><div className="logging-serilog"><span className="logging-serilog-icon">S</span><div><b>Serilog</b><small>Configured logging pipeline</small></div><em>LOG EVENTS</em></div></div>
+    <div className="logging-lane-label logging-sink-label"><span>02 / CONFIGURED DESTINATIONS</span><small>OUTPUTS</small></div>
+    <div className="logging-sinks">
+      <div className="logging-sink"><span className="logging-sink-icon">DB</span><div><b>SQL Server</b><small>AppLogs table</small></div><i>DATABASE</i></div>
+      <div className="logging-sink"><span className="logging-sink-icon">TXT</span><div><b>File sink</b><small>Text-based log output</small></div><i>FILE</i></div>
+    </div>
+    <div className="logging-context"><span>CONTEXT FIELDS</span><div><b>User ID</b><b>Company ID</b><b>Company name</b><b>Branch ID</b></div></div>
+    <p className="logging-caveat">An error-path test confirmed an AppLogs record was written to SQL Server. Destinations shown are configured sinks.</p>
+  </div>;
+}
+
 function CaseDiagram({ project }) {
   const diagram = caseDiagrams[project.title];
   if (!diagram) return null;
+  const isLogging = project.title === "Centralised Logging & Audit Engineering";
   const count = diagram.flow.length;
   const nodeWidth = count > 3 ? 146 : 205;
   const gap = count > 3 ? 22 : 70;
@@ -378,9 +400,9 @@ function CaseDiagram({ project }) {
   const startX = (900 - totalWidth) / 2;
   const arrowId = "case-arrow-" + project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const mobileHeight = 30 + count * 104;
-  return <section className="case-diagram" aria-label={diagram.label}>
-    <div className="case-diagram-head"><span>VISUAL BREAKDOWN</span><b>{diagram.label}</b></div>
-    <div className="diagram-canvas">
+  return <section className={"case-diagram" + (isLogging ? " case-diagram-signature" : "")} aria-label={diagram.label}>
+    <div className="case-diagram-head"><span>{isLogging ? "SIGNATURE ENGINEERING BREAKDOWN" : "VISUAL BREAKDOWN"}</span><b>{diagram.label}</b></div>
+    {isLogging ? <LoggingArchitectureDiagram/> : <div className="diagram-canvas">
       <svg className="diagram-svg diagram-svg-desktop" viewBox="0 0 900 190" role="img" aria-label={diagram.flow.join(" then ")}>
         <defs><linearGradient id={arrowId} x1="0" x2="1"><stop offset="0%" stopColor="#397e8d"/><stop offset="100%" stopColor="#5ce4d3"/></linearGradient></defs>
         {diagram.flow.map((step, index) => {
@@ -410,13 +432,10 @@ function CaseDiagram({ project }) {
           </g>;
         })}
       </svg>
-    </div>
-    <p className="diagram-note">{diagram.note}</p>
-    <div className="diagram-output-label">RELATED AREAS / OUTPUTS</div>
-    <div className="diagram-outputs">{diagram.outputs.map(item => <span key={item}>{item}</span>)}</div>
+    </div>}
+    {!isLogging && <><p className="diagram-note">{diagram.note}</p><div className="diagram-output-label">RELATED AREAS / OUTPUTS</div><div className="diagram-outputs">{diagram.outputs.map(item => <span key={item}>{item}</span>)}</div></>}
   </section>;
 }
-
 function SectionTitle({ eyebrow, title, detail }) {
   return <div className="section-title"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{detail && <p>{detail}</p>}</div>;
 }
