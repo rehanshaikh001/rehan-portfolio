@@ -158,20 +158,30 @@
 @media(prefers-reduced-motion:reduce){.live-editor .live-caret{animation:none;opacity:1}}
 
 
-/* Responsive case-study diagrams */
-.case-diagram{margin-top:15px;padding:19px;border:1px solid #2b455c;border-radius:13px;background:linear-gradient(145deg,#0b1725,#0a111d);overflow:hidden}
-.case-diagram-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+/* SVG engineering diagrams */
+.case-diagram{margin-top:15px;padding:19px;border:1px solid #2b455c;border-radius:13px;background:radial-gradient(ellipse at 50% 30%,#10303a55,transparent 65%),linear-gradient(145deg,#0b1725,#0a111d);overflow:hidden}
+.case-diagram-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .case-diagram-head span,.diagram-output-label{font:9px ui-monospace,monospace;letter-spacing:.14em;color:#6f879f}
 .case-diagram-head b{font:9px ui-monospace,monospace;letter-spacing:.1em;color:#58dcd0;text-align:right}
-.diagram-flow{display:flex;align-items:center;justify-content:center;gap:8px}
-.diagram-step-wrap{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
-.diagram-step{position:relative;display:flex;flex-direction:column;justify-content:center;gap:9px;min-height:82px;width:100%;padding:13px;border:1px solid #263e54;border-radius:9px;background:#101e2d;box-shadow:inset 0 1px #ffffff08}
-.diagram-step-active{border-color:#3b9d9b;background:linear-gradient(145deg,#103039,#101e2d);box-shadow:0 0 22px #35d4c310,inset 0 1px #ffffff0a}
-.diagram-step small{font:8px ui-monospace,monospace;color:#5c7d94}
-.diagram-step strong{font-size:11px;line-height:1.45;color:#d5e4f1;font-weight:600}
-.diagram-arrow{flex:none;color:#55dcd0;font-size:17px}
+.diagram-canvas{position:relative;border:1px solid #1d3548;border-radius:10px;background:linear-gradient(180deg,#07121f99,#0a172499);overflow:hidden}
+.diagram-canvas:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#4c718a55 .7px,transparent .7px);background-size:15px 15px;opacity:.35;pointer-events:none}
+.diagram-svg{display:block;width:100%;height:auto;position:relative;z-index:1}
+.diagram-svg-mobile{display:none}
+.svg-node{fill:#101f2e;stroke:#2b465d;stroke-width:1.2;transition:fill .25s,stroke .25s,filter .25s}
+.svg-node-focus{fill:#103039;stroke:#4bcfc4;filter:drop-shadow(0 0 8px #39cfc52a)}
+.svg-node-group{animation:svg-node-enter .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--node-delay,0ms)}
+.svg-node-index{fill:#5d8299;font:10px ui-monospace,monospace;letter-spacing:.08em}
+.svg-node-label{fill:#d8e8f5;font:600 14px ui-sans-serif,system-ui,sans-serif}
+.svg-node-halo{fill:#59e0d0;filter:drop-shadow(0 0 5px #59e0d0);animation:svg-halo-pulse 2s ease-in-out infinite}
+.svg-connector path:first-child{stroke-dasharray:7 7;animation:svg-flow-dash 1.2s linear infinite}
+.svg-flow-dot{filter:drop-shadow(0 0 5px #7bf2df)}
+.svg-baseline{fill:#536f84;font:9px ui-monospace,monospace;letter-spacing:.18em}
 .diagram-note{margin:14px 0 17px;color:#8fa5ba;font-size:11px;line-height:1.7}
 .diagram-output-label{padding-top:14px;border-top:1px solid #1d3042}
 .diagram-outputs{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
 .diagram-outputs span{padding:7px 9px;border:1px solid #2a455a;border-radius:6px;background:#0c1a29;color:#9db4c8;font:9px ui-monospace,monospace}
-@media(max-width:650px){.case-diagram{padding:14px}.case-diagram-head{align-items:flex-start;flex-direction:column;gap:7px}.case-diagram-head b{text-align:left}.diagram-flow{align-items:stretch;flex-direction:column;gap:5px}.diagram-step-wrap{flex-direction:column;gap:4px}.diagram-step{min-height:58px;padding:10px 12px;gap:5px}.diagram-step strong{font-size:10px}.diagram-arrow{transform:rotate(90deg);font-size:14px;line-height:1}.diagram-note{font-size:10px}}
+@keyframes svg-flow-dash{to{stroke-dashoffset:-28}}
+@keyframes svg-halo-pulse{0%,100%{opacity:.55; r:4}50%{opacity:1; r:6}}
+@keyframes svg-node-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.case-diagram{padding:14px}.case-diagram-head{align-items:flex-start;flex-direction:column;gap:7px}.case-diagram-head b{text-align:left}.diagram-svg-desktop{display:none}.diagram-svg-mobile{display:block;width:min(100%,360px);margin:auto}.svg-node-label{font-size:13px}.diagram-note{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.svg-node-group,.svg-node-halo,.svg-connector path:first-child{animation:none!important}.svg-node-group{opacity:1}.svg-flow-dot{display:none}}
