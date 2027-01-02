@@ -328,6 +328,63 @@ const experience = [
   { period: "2+ years", title: "Software Developer", company: "Private Software Company · Mumbai", description: "Working on logistics-focused business applications for Indian logistics clients across CRM, ERP, WMS, TMS and freight-forwarding workflows.", bullets: ["Developing and maintaining .NET MVC applications backed by SQL Server.", "Building business modules, billing workflows, dashboards and reports.", "Working with Dapper, stored procedures, JavaScript and jQuery.", "Learning enterprise architecture, logging, automation and AI integration patterns."] }
 ];
 
+
+const caseDiagrams = {
+  "Logistics ERP & Operations Platform": {
+    label: "APPLICATION LAYERS",
+    flow: ["MVC UI", "Application Services", "Repository Layer", "Dapper", "SQL Server"],
+    note: "A layered request path within the existing Onion Architecture.",
+    outputs: ["CRM", "WMS", "TMS", "Reports"]
+  },
+  "Account Packages — Logistics Billing Application": {
+    label: "BILLING WORKFLOW",
+    flow: ["Sales / Purchase Bills", "Receipts & Payments", "Outstanding Balances"],
+    note: "Connected transaction workflows support financial visibility.",
+    outputs: ["GST / TDS Reports", "Receivables", "Payables"]
+  },
+  "Container & Warehouse CRM": {
+    label: "CONTAINER OPERATIONS",
+    flow: ["Customer / Lease", "Container Inventory", "Inward / Outward Movement"],
+    note: "Operational records connect lease context, stock visibility and movement.",
+    outputs: ["Lease tracking", "Inventory visibility", "Movement history"]
+  },
+  "Freight Forwarding & Logistics Operations Platform": {
+    label: "LOGISTICS WORKFLOW AREAS",
+    flow: ["Booking", "Job Book", "Billing & E-invoicing"],
+    note: "A simplified view of connected areas in a team-developed platform.",
+    outputs: ["Forwarding", "NVOCC", "KPI dashboards"]
+  },
+  "Centralised Logging & Audit Engineering": {
+    label: "DECORATOR-BASED LOGGING FLOW",
+    flow: ["MVC Controller", "LogAddDecorators", "Application Service"],
+    note: "The decorator wraps service execution; configured Serilog sinks handle log output.",
+    outputs: ["SQL Server · AppLogs", "File sink", "User / Company / Branch context"]
+  },
+  "Classic ASP Development & Modernization": {
+    label: "LEGACY UI MODERNIZATION",
+    flow: ["Classic ASP Pages", "Dashboard & Reports", "Client-specific UI"],
+    note: "Enhancements were made while retaining established application workflows.",
+    outputs: ["Theme switching", "Branding / logos", "Report improvements"]
+  }
+};
+
+function CaseDiagram({ project }) {
+  const diagram = caseDiagrams[project.title];
+  if (!diagram) return null;
+  return <section className="case-diagram" aria-label={diagram.label}>
+    <div className="case-diagram-head"><span>VISUAL BREAKDOWN</span><b>{diagram.label}</b></div>
+    <div className="diagram-flow">
+      {diagram.flow.map((step, index) => <div className="diagram-step-wrap" key={step}>
+        <div className={`diagram-step ${index === 1 ? "diagram-step-active" : ""}`}><small>0{index + 1}</small><strong>{step}</strong></div>
+        {index < diagram.flow.length - 1 && <span className="diagram-arrow" aria-hidden="true">→</span>}
+      </div>)}
+    </div>
+    <p className="diagram-note">{diagram.note}</p>
+    <div className="diagram-output-label">RELATED AREAS / OUTPUTS</div>
+    <div className="diagram-outputs">{diagram.outputs.map(item => <span key={item}>{item}</span>)}</div>
+  </section>;
+}
+
 function SectionTitle({ eyebrow, title, detail }) {
   return <div className="section-title"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{detail && <p>{detail}</p>}</div>;
 }
@@ -441,7 +498,7 @@ export default function App() {
       <section className="section wrap" id="experience"><SectionTitle eyebrow="THE JOURNEY SO FAR" title="Professional experience." detail="Learning by building, shipping and improving real business applications."/><div className="journey-grid"><article className="panel experience-card"><div className="timeline-label">{experience[0].period}</div><h3>{experience[0].title}</h3><div className="company">{experience[0].company}</div><p>{experience[0].description}</p><ul>{experience[0].bullets.map(b => <li key={b}>{b}</li>)}</ul></article><article className="panel learning-card"><div className="icon-tile"><GraduationCap/></div><span className="eyebrow">ALWAYS LEARNING</span><h3>Curiosity keeps the work moving.</h3><p>Currently strengthening my foundations in React, AI application engineering, EDI workflows, browser automation and production-minded software architecture.</p><div className="learning-stack"><span>React</span><span>AI integration</span><span>Playwright</span><span>EDI</span><span>System design</span></div></article></div></section>
       <section className="section wrap contact-section" id="contact"><SectionTitle eyebrow="GET IN TOUCH" title="Have a problem worth solving?" detail="I'm interested in thoughtful engineering, useful products and opportunities to keep growing."/><div className="panel contact-panel"><div><span className="eyebrow">LET'S CONNECT</span><h3>Let's build something <span>meaningful.</span></h3><p>Have an opportunity, a project idea, or want to talk about logistics software and application development? I'd be glad to connect.</p><a className="btn primary" href={profile.email ? "mailto:"+profile.email : profile.github}>{profile.email ? <><Mail size={16}/> Send an email</> : <><Github size={16}/> Visit my GitHub</>} <ArrowUpRight size={16}/></a></div><div className="contact-links"><a href={profile.github} target="_blank" rel="noreferrer"><Github/><span><small>GITHUB</small><b>github.com/rehanshaikh001</b></span><ExternalLink size={15}/></a>{profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin/><span><small>LINKEDIN</small><b>Connect professionally</b></span><ExternalLink size={15}/></a>}{profile.email && <a href={"mailto:"+profile.email}><Mail/><span><small>EMAIL</small><b>{profile.email}</b></span><ExternalLink size={15}/></a>}</div></div></section>
     </main>
-    {activeCase && <div className="case-modal-backdrop" role="presentation" onClick={() => setActiveCase(null)}><section className="case-modal panel" role="dialog" aria-modal="true" aria-labelledby="case-title" onClick={e => e.stopPropagation()}><div className="case-modal-head"><div><span className="eyebrow">CASE STUDY / {activeCase.type.toUpperCase()}</span><h2 id="case-title">{activeCase.title}</h2></div><button className="icon-btn" onClick={() => setActiveCase(null)} aria-label="Close case study"><X size={19}/></button></div><div className="case-modal-body"><div className="case-highlight"><span>PROJECT OVERVIEW</span><p>{activeCase.overview}</p></div><div className="case-detail-grid"><div><h3>Challenge & context</h3><p>{activeCase.challenge}</p></div><div><h3>My contribution</h3><ul>{activeCase.contribution.map((v,i)=><li key={i}>{v}</li>)}</ul></div><div><h3>Technical approach</h3><ul>{activeCase.architecture.map((v,i)=><li key={i}>{v}</li>)}</ul></div><div><h3>What I learned</h3><p>{activeCase.learning}</p></div></div><div className="case-tech"><span>TECHNOLOGY</span><div className="stack-list">{activeCase.stack.map(v=><span key={v}>{v}</span>)}</div></div><p className="case-disclaimer">Professional case studies are intentionally generalized to protect employer and client confidentiality. Details describe the nature of my work, not proprietary implementation specifics.</p></div></section></div>}
+    {activeCase && <div className="case-modal-backdrop" role="presentation" onClick={() => setActiveCase(null)}><section className="case-modal panel" role="dialog" aria-modal="true" aria-labelledby="case-title" onClick={e => e.stopPropagation()}><div className="case-modal-head"><div><span className="eyebrow">CASE STUDY / {activeCase.type.toUpperCase()}</span><h2 id="case-title">{activeCase.title}</h2></div><button className="icon-btn" onClick={() => setActiveCase(null)} aria-label="Close case study"><X size={19}/></button></div><div className="case-modal-body"><div className="case-highlight"><span>PROJECT OVERVIEW</span><p>{activeCase.overview}</p></div><CaseDiagram project={activeCase}/><div className="case-detail-grid"><div><h3>Challenge & context</h3><p>{activeCase.challenge}</p></div><div><h3>My contribution</h3><ul>{activeCase.contribution.map((v,i)=><li key={i}>{v}</li>)}</ul></div><div><h3>Technical approach</h3><ul>{activeCase.architecture.map((v,i)=><li key={i}>{v}</li>)}</ul></div><div><h3>What I learned</h3><p>{activeCase.learning}</p></div></div><div className="case-tech"><span>TECHNOLOGY</span><div className="stack-list">{activeCase.stack.map(v=><span key={v}>{v}</span>)}</div></div><p className="case-disclaimer">Professional case studies are intentionally generalized to protect employer and client confidentiality. Details describe the nature of my work, not proprietary implementation specifics.</p></div></section></div>}
     <footer className="footer"><div className="wrap footer-inner"><a className="brand" href="#home"><span className="brand-icon"><Code2 size={17}/></span>rehan<span className="brand-dot">.dev</span></a><p>Designed & built with curiosity. © {new Date().getFullYear()} Rehan Shaikh.</p><a href="#home" className="back-top" aria-label="Back to top"><ArrowDown className="up-arrow" size={17}/></a></div></footer>
   </div>;
 }
