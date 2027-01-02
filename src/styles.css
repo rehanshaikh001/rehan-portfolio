@@ -185,3 +185,37 @@
 @keyframes svg-node-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:650px){.case-diagram{padding:14px}.case-diagram-head{align-items:flex-start;flex-direction:column;gap:7px}.case-diagram-head b{text-align:left}.diagram-svg-desktop{display:none}.diagram-svg-mobile{display:block;width:min(100%,360px);margin:auto}.svg-node-label{font-size:13px}.diagram-note{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.svg-node-group,.svg-node-halo,.svg-connector path:first-child{animation:none!important}.svg-node-group{opacity:1}.svg-flow-dot{display:none}}
+
+
+/* Signature case study: decorator logging architecture */
+.case-diagram-signature{border-color:#3b6a72;background:radial-gradient(ellipse at 50% 0%,#1a5a5840,transparent 65%),linear-gradient(145deg,#0a1724,#09121e)}
+.logging-architecture{position:relative;padding:18px;border:1px solid #203b4d;border-radius:11px;background:linear-gradient(160deg,#081421,#0b1926);overflow:hidden}
+.logging-lane-label{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#5eddd0;font:9px ui-monospace,monospace;letter-spacing:.12em}
+.logging-lane-label small{color:#637e94;font-size:8px;letter-spacing:.06em}
+.logging-execution{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1.12fr) 54px minmax(0,1fr);align-items:center;gap:5px;margin-top:16px}
+.logging-node{position:relative;min-height:91px;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:13px;border:1px solid #294258;border-radius:9px;background:linear-gradient(145deg,#132437,#0e1b2a);box-shadow:0 10px 25px #0002;animation:logging-node-arrive .55s ease both}
+.logging-node:nth-of-type(1){animation-delay:.05s}.logging-node-accent{border-color:#3da99f;background:linear-gradient(145deg,#123b3d,#102631);box-shadow:0 0 25px #3ccfc41c,0 10px 25px #0003;animation-delay:.18s}.logging-node:nth-of-type(3){animation-delay:.3s}
+.logging-node>i{position:absolute;top:9px;right:10px;color:#5a8198;font:8px ui-monospace,monospace;font-style:normal}
+.logging-node b,.logging-sink b{color:#d8e8f5;font-size:11px}.logging-node small,.logging-sink small{color:#8098ad;font:8px ui-monospace,monospace}
+.logging-node em{align-self:flex-start;padding:4px 6px;border:1px solid #4acfc255;border-radius:4px;color:#64e2d5;font:7px ui-monospace,monospace;font-style:normal;letter-spacing:.1em}
+.logging-link{position:relative;display:grid;justify-items:center;gap:7px;color:#6b91a7;font:7px ui-monospace,monospace;white-space:nowrap}
+.logging-link i{position:relative;width:100%;height:1px;background:linear-gradient(90deg,#397c8a,#5de4d4);overflow:visible}
+.logging-link i:after{content:"";position:absolute;right:0;top:-4px;width:7px;height:7px;border-top:1px solid #65e8d9;border-right:1px solid #65e8d9;transform:rotate(45deg)}
+.logging-link:after{content:"";position:absolute;top:23px;left:0;width:6px;height:6px;border-radius:50%;background:#8cf5e5;box-shadow:0 0 12px #6ce9db;animation:logging-packet 1.7s linear infinite}
+.logging-observe{display:flex;flex-direction:column;align-items:center;height:80px}
+.logging-branch-line{width:1px;height:27px;background:linear-gradient(#55d9cf,#8b9db2);position:relative}
+.logging-branch-line:after{content:"";position:absolute;left:-4px;bottom:0;width:8px;height:8px;border-right:1px solid #6ee5d9;border-bottom:1px solid #6ee5d9;transform:rotate(45deg)}
+.logging-serilog{width:min(310px,85%);display:flex;align-items:center;gap:11px;padding:10px 13px;border:1px solid #3c6074;border-radius:8px;background:#102335;box-shadow:0 0 24px #42cdbd12}
+.logging-serilog-icon{width:25px;height:25px;display:grid;place-items:center;border-radius:7px;background:#3b918b2b;color:#6be2d5;font:700 12px ui-monospace,monospace}
+.logging-serilog>div,.logging-sink>div{display:grid;gap:3px}.logging-serilog b{color:#d6e8f4;font-size:11px}.logging-serilog small{color:#8098ad;font:8px ui-monospace,monospace}.logging-serilog em{margin-left:auto;color:#5bd9ca;font:7px ui-monospace,monospace;font-style:normal;letter-spacing:.08em}
+.logging-sink-label{margin-bottom:12px}.logging-sinks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.logging-sink{display:flex;align-items:center;gap:10px;padding:13px;border:1px solid #294257;border-radius:8px;background:#0e1d2c;animation:logging-node-arrive .6s .4s both}
+.logging-sink-icon{width:34px;height:34px;display:grid;place-items:center;flex:none;border:1px solid #386475;border-radius:7px;background:#12303a;color:#75dcd2;font:8px ui-monospace,monospace}
+.logging-sink>i{margin-left:auto;color:#5c8298;font:7px ui-monospace,monospace;font-style:normal;letter-spacing:.08em}
+.logging-context{margin-top:14px;padding:12px;border:1px dashed #315467;border-radius:8px;background:#0a1b28}.logging-context>span{display:block;margin-bottom:9px;color:#6c91a6;font:8px ui-monospace,monospace;letter-spacing:.12em}.logging-context>div{display:flex;flex-wrap:wrap;gap:6px}.logging-context b{padding:5px 7px;border:1px solid #28475a;border-radius:5px;background:#102638;color:#9db8c9;font:8px ui-monospace,monospace;font-weight:500}
+.logging-caveat{margin:12px 0 0;color:#758da2;font-size:9px;line-height:1.65}
+@keyframes logging-packet{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(43px);opacity:0}}
+@keyframes logging-node-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.logging-architecture{padding:12px}.logging-lane-label{align-items:flex-start;flex-direction:column;gap:5px}.logging-execution{grid-template-columns:1fr;gap:7px;margin-top:13px}.logging-node{min-height:69px;padding:11px 13px}.logging-link{height:24px;display:flex;align-items:center;justify-content:center;gap:8px}.logging-link i{width:1px;height:14px;background:linear-gradient(#397c8a,#5de4d4)}.logging-link i:after{right:-3px;top:8px;transform:rotate(135deg)}.logging-link:after{top:5px;left:calc(50% - 3px);animation:logging-packet-mobile 1.7s linear infinite}.logging-observe{height:72px}.logging-serilog{width:100%}.logging-sinks{grid-template-columns:1fr}.logging-sink{padding:10px}.logging-context{padding:10px}}
+@keyframes logging-packet-mobile{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(13px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.logging-node,.logging-sink,.logging-link:after{animation:none!important;opacity:1}}
